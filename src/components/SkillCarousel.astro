@@ -1,0 +1,30 @@
+---
+interface Skill {
+    name: string;
+    icon: string;
+}
+
+interface Props {
+    label: string;
+    skills: Skill[];
+}
+
+const { label, skills } = Astro.props;
+const glyph = (hex: string) => String.fromCodePoint(parseInt(hex, 16));
+---
+
+<section class="skill-carousel w-full">
+    <h3 class="uppercase-label">{label}</h3>
+    <ul class="skill-track" aria-label={label}>
+        {
+            skills.map((skill) => (
+                <li class="skill-item w-fit">
+                    <span class="nf skill-icon" aria-hidden="true"
+                        >{glyph(skill.icon)}</span
+                    >
+                    <span>{skill.name}</span>
+                </li>
+            ))
+        }
+    </ul>
+</section>

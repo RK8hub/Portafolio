@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://raul.aguilar.rk8.dev/sitemap-index.xml

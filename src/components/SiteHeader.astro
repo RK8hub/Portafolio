@@ -1,0 +1,30 @@
+---
+const cv = '/cv-raul-aguilar-2026.pdf';
+const links = [
+  ['/#inicio', 'Inicio'],
+  ['/#sobre-mi', 'Sobre mí'],
+  ['/#educacion', 'Educación'],
+  ['/#experiencia', 'Experiencia'],
+  ['/#habilidades', 'Habilidades'],
+  ['/#proyectos', 'Proyectos'],
+  ['/#contacto', 'Contacto']
+];
+---
+
+<header class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-6 sm:px-8">
+  <a href="/" class="flex items-center gap-3 text-sm font-bold tracking-tight">
+    <span class="grid h-9 w-9 place-items-center rounded-lg border border-[var(--line)] bg-[var(--surface)] text-xs">RA</span>
+    <span>Raúl Aguilar <span class="font-medium text-[var(--muted)]">/ RK8</span></span>
+  </a>
+
+  <nav aria-label="Navegación principal" class="order-3 flex w-full gap-5 overflow-x-auto whitespace-nowrap pb-1 text-sm sm:order-2 sm:w-auto sm:pb-0">
+    {links.map(([href, label]) => <a class="text-link" href={href}>{label}</a>)}
+  </nav>
+
+  <div class="order-2 flex items-center gap-2 sm:order-3">
+    <a class="btn btn-secondary min-h-11 px-3 text-sm" href={cv} download="cv-raul-aguilar-2026.pdf">CV</a>
+    <button type="button" data-theme-toggle aria-pressed="false" class="btn btn-secondary min-h-11 px-3 text-sm">
+      <span data-theme-label>Oscuro</span>
+    </button>
+  </div>
+</header>

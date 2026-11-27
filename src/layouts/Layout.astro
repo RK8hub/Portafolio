@@ -1,0 +1,97 @@
+---
+import '@fontsource/space-grotesk/latin-400.css';
+import '@fontsource/space-grotesk/latin-500.css';
+import '@fontsource/space-grotesk/latin-700.css';
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Raúl Aguilar — Desarrollador de software | Astro, TypeScript y Python',
+  description = 'Portafolio de Raúl Aguilar, desarrollador de software en Nicaragua. Proyectos con Astro, React, TypeScript, Python, FastAPI, Tauri y Flet. Experiencia, habilidades y CV descargable.'
+} = Astro.props;
+
+const url = 'https://raul.aguilar.rk8.dev/';
+const canonical = new URL(Astro.url.pathname, url).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Raúl Aguilar',
+  alternateName: 'RK8',
+  jobTitle: 'Desarrollador de software',
+  url,
+  image: `${url}avatar.jpg`,
+  address: { '@type': 'PostalAddress', addressCountry: 'NI' },
+  sameAs: [
+    'https://github.com/RK8hub',
+    'https://www.linkedin.com/in/ra%C3%BAl-aguilar-gonz%C3%A1lez-7a2018417/',
+    'https://www.instagram.com/rk8.dev/'
+  ]
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#e5e5e5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={`${url}og-image.png`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>{title}</title>
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} is:inline></script>
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem('rk8-theme');
+        if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
+      } catch (_) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Ir al contenido principal</a>
+    <SiteHeader />
+    <slot />
+    <SiteFooter />
+
+    <script>
+      const root = document.documentElement;
+      const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+      const label = document.querySelector<HTMLElement>('[data-theme-label]');
+
+      const isDark = () =>
+        root.dataset.theme === 'dark' ||
+        (!root.dataset.theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+      const sync = () => {
+        const dark = isDark();
+        button?.setAttribute('aria-pressed', String(dark));
+        button?.setAttribute('aria-label', dark ? 'Usar tema claro' : 'Usar tema oscuro');
+        if (label) label.textContent = dark ? 'Claro' : 'Oscuro';
+      };
+
+      button?.addEventListener('click', () => {
+        const next = isDark() ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem('rk8-theme', next);
+        } catch (_) {}
+        sync();
+      });
+
+      sync();
+    </script>
+  </body>
+</html>
