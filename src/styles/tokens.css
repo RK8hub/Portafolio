@@ -1,0 +1,29 @@
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --text: #000000;
+  --muted: #000000;
+  --accent: #000000;
+  --on-accent: #ffffff;
+  --font: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --text: #ffffff;
+  --muted: #ffffff;
+  --accent: #ffffff;
+  --on-accent: #000000;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #000000;
+    --text: #ffffff;
+    --muted: #ffffff;
+    --accent: #ffffff;
+    --on-accent: #000000;
+  }
+}
