@@ -16,7 +16,7 @@ const {
     description = "Portafolio de Raúl Aguilar, desarrollador de software en Nicaragua. Proyectos con Astro, React, TypeScript, Python, FastAPI, Tauri y Flet. Experiencia, habilidades y CV descargable.",
 } = Astro.props;
 
-const url = "https://raul.aguilar.rk8.dev/";
+const url = Astro.site ?? Astro.url;
 const canonical = new URL(Astro.url.pathname, url).href;
 const schema = {
     "@context": "https://schema.org",
