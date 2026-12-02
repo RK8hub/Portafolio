@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://raul.aguilar.rk8.dev',
+  site: 'https://raul-aguilar.rk8.dev',
   integrations: [sitemap()],
   vite: { plugins: [tailwindcss()] }
 });
