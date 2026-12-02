@@ -59,7 +59,7 @@ export const projects: Project[] = [
     repoLabel: 'Ver código del sitio',
     demo: 'https://demo.equiptracker.rk8.dev',
     demoLabel: 'Ver demo interactiva',
-    problem: 'Había que registrar equipos de TI, operadores, asignaciones e incidencias en un solo lugar y, además, explicar el producto en público sin exponer datos ni accesos reales.',
+    problem: 'registrar equipos de TI, operadores, asignaciones e incidencias en un solo Excel y, además, mantenerlo actualizado y compartirlo con otros colaboradores cada vez que se realizaba una asignación o se registraba una incidencia.',
     solution: 'Construí el producto completo: una API REST en FastAPI con SQLAlchemy y Pydantic, PostgreSQL migrado con Alembic y despliegue dockerizado; un cliente de escritorio con Tauri v2, React 19, TypeScript, Vite y Tailwind CSS v4; y el sitio público en Astro con una demo interactiva. El código publicado en GitHub corresponde al sitio; la API y el cliente se distribuyen por separado.',
     decisions: [
       'Backend y cliente en repositorios separados: Python, Alembic y Docker por un lado; Tauri, React y Vite por otro. El empaquetado de escritorio no arrastra dependencias de Python.',
@@ -88,7 +88,6 @@ export const projects: Project[] = [
     decisions: [
       'Contenido tipado y separado de la vista en src/constants; componentes Astro reutilizables.',
       'Imágenes en WebP, metadatos canónicos, Open Graph, Twitter Cards y datos estructurados LocalBusiness.',
-      'El número de WhatsApp del sitio es el del negocio: +505 8820 7075.'
     ]
   },
   {

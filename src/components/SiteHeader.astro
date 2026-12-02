@@ -17,14 +17,13 @@ const links = [
         class="flex items-center gap-3 text-sm font-bold tracking-tight"
     >
         <span>
-            Raúl Aguilar{" "}
-            <span class="font-medium text-[var(--muted)]">/ RK8</span>
+            Raúl Aguilar <span class="font-medium text-(--muted)">/ RK8</span>
         </span>
     </a>
 
     <nav
         aria-label="Navegación principal"
-        class="order-3 flex w-full gap-5 overflow-x-auto whitespace-nowrap pb-1 text-sm sm:order-2 sm:w-auto sm:pb-0"
+        class="order-3 hidden w-full gap-5 whitespace-nowrap text-sm sm:order-2 sm:flex sm:w-auto"
     >
         {links.map(([href, label]) => (
             <a class="text-link" href={href}>
@@ -35,19 +34,105 @@ const links = [
 
     <div class="order-2 flex items-center gap-2 sm:order-3">
         <a
-            class="btn btn-secondary min-h-11 px-3 text-sm nf"
+            class="btn btn-secondary no-underline hide-on-mobile min-h-11 px-3 text-sm nf"
             href={cv}
             download="cv-raul-aguilar-2026.pdf"
         >
-            CV 󰈙
+            CV{" "}
+            <span class="nf" aria-hidden="true">
+                󰈙
+            </span>
         </a>
         <button
             type="button"
             data-theme-toggle
             aria-pressed="false"
-            class="btn btn-secondary min-h-11 px-3 text-sm nf"
+            aria-label="Usar tema oscuro"
+            class="btn btn-secondary no-underline min-h-11 gap-2 px-3 text-sm"
         >
-            <span data-theme-label>Oscuro</span>
+            <span class="hidden sm:inline" data-theme-label>
+                Oscuro
+            </span>
+            <span class="nf" data-theme-icon aria-hidden="true">
+                {"\u{e3a5}"}
+            </span>
+        </button>
+        <button
+            type="button"
+            data-menu-toggle
+            aria-expanded="false"
+            aria-controls="menu-movil"
+            class="btn btn-secondary no-underline hide-on-desktop min-h-11 px-3 text-sm nf"
+        >
+            <span class="sr-only" data-menu-label>
+                Abrir menú
+            </span>
+            <span data-menu-icon aria-hidden="true">
+                󰍜
+            </span>
         </button>
     </div>
+
+    <nav
+        id="menu-movil"
+        aria-label="Navegación móvil"
+        hidden
+        data-mobile-menu
+        class="order-4 w-full text-sm sm:hidden"
+    >
+        <ul class="flex flex-col">
+            {links.map(([href, label]) => (
+                <li>
+                    <a class="block py-3 text-link" href={href}>
+                        {label}
+                    </a>
+                </li>
+            ))}
+            <li>
+                <a
+                    class="btn btn-secondary no-underline mt-2 w-full"
+                    href={cv}
+                    download="cv-raul-aguilar-2026.pdf"
+                >
+                    Descargar CV
+                    <span class="nf" aria-hidden="true">
+                        󰧮
+                    </span>
+                </a>
+            </li>
+        </ul>
+    </nav>
 </header>
+
+<script>
+    const menuToggle =
+        document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+    const mobileMenu =
+        document.querySelector<HTMLElement>("[data-mobile-menu]");
+
+    if (menuToggle && mobileMenu) {
+        const label =
+            menuToggle.querySelector<HTMLElement>("[data-menu-label]");
+        const icon = menuToggle.querySelector<HTMLElement>("[data-menu-icon]");
+
+        const setOpen = (open: boolean) => {
+            menuToggle.setAttribute("aria-expanded", String(open));
+            if (label) label.textContent = open ? "Cerrar menú" : "Abrir menú";
+            if (icon) icon.textContent = open ? "󰅖" : "󰍜";
+            mobileMenu.hidden = !open;
+        };
+
+        menuToggle.addEventListener("click", () => setOpen(mobileMenu.hidden));
+
+        mobileMenu.addEventListener("click", (event) => {
+            if ((event.target as HTMLElement).closest("a")) setOpen(false);
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && !mobileMenu.hidden) {
+                setOpen(false);
+                menuToggle.focus();
+            }
+        });
+    }
+</script>

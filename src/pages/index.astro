@@ -6,6 +6,13 @@ import SectionRule from "../components/SectionRule.astro";
 import asciiArt from "../assets/ascii-art.txt?raw";
 import { projects } from "../data/projects";
 
+const startDate = new Date(2024, 0, 1);
+const now = new Date();
+
+const experience_date = Math.ceil(
+    (now.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24 * 365.2425),
+);
+
 const email = "raul_aguilar@rk8.dev";
 const cv = "/cv-raul-aguilar-2026.pdf";
 const whatsapp = `https://wa.me/50578440252?text=${encodeURIComponent("Hola Raúl, vi tu portafolio y me gustaría hablar contigo.")}`;
@@ -32,7 +39,7 @@ const experience = [
         date: "Agosto 2025 — presente",
         bullets: [
             "Rehabilité y reconfiguré más de 35 laptops en bodega, devolviendo equipo operativo al inventario.",
-            "Diseñé y desarrollé una herramienta interna de gestión de activos TI con backend dockerizado sobre Debian y cliente ejecutable.",
+            "Diseñé y desarrollé herramientas interna para optimizar procesos de gestión TI",
             "Configuré y desplegué sistemas Linux y servidores en entornos de datacenter.",
         ],
     },
@@ -100,46 +107,50 @@ const certifications = [
 ];
 
 const daily = [
-    { name: "Astro", icon: "e735" },
-    { name: "React", icon: "e7ba" },
-    { name: "JavaScript", icon: "e781" },
-    { name: "TypeScript", icon: "e8ca" },
-    { name: "Tailwind CSS", icon: "e8ba" },
-    { name: "Python", icon: "e73c" },
-    { name: "pnpm", icon: "e865" },
-    { name: "OpenCode", icon: "ec10" },
-    { name: "Arch Linux", icon: "e732" },
-    { name: "Linux", icon: "e712" },
+    { name: "Astro", icon: "" },
+    { name: "React", icon: "" },
+    { name: "JavaScript", icon: "" },
+    { name: "TypeScript", icon: "" },
+    { name: "Tailwind CSS", icon: "" },
+    { name: "Python", icon: "" },
+    { name: "pnpm", icon: "" },
+    { name: "OpenCode", icon: "" },
+    { name: "Arch Linux", icon: "" },
+    { name: "Bash", icon: "" },
 ];
 const workedWith = [
-    { name: "Next.js", icon: "e83e" },
-    { name: "Python", icon: "e73c" },
-    { name: "FastAPI", icon: "e7d5" },
-    { name: "HTML", icon: "e736" },
-    { name: "CSS", icon: "e749" },
-    { name: "Tauri", icon: "e8bb" },
-    { name: "Docker", icon: "e7b0" },
-    { name: "Nginx", icon: "e776" },
-    { name: "Git", icon: "e702" },
-    { name: "pytest", icon: "e87a" },
-    { name: "Flet", icon: "f08c6" },
-    { name: "n8n", icon: "f52e" },
-    { name: "GitHub Actions", icon: "e7e9" },
-    { name: "Cloudflare", icon: "e792" },
-    { name: "WordPress", icon: "e70b" },
+    { name: "Next.js", icon: "" },
+    { name: "FastAPI", icon: "" },
+    { name: "HTML", icon: "" },
+    { name: "CSS", icon: "" },
+    { name: "Tauri", icon: "" },
+    { name: "Docker", icon: "" },
+    { name: "Nginx", icon: "" },
+    { name: "Git", icon: "" },
+    { name: "pytest", icon: "" },
+    { name: "Flet", icon: "󰣆" },
+    { name: "n8n", icon: "" },
+    { name: "GitHub Actions", icon: "" },
+    { name: "Cloudflare", icon: "" },
+    { name: "WordPress", icon: "" },
 ];
 const support = [
-    { name: "Bash", icon: "e760" },
-    { name: "Windows", icon: "e70f" },
-    { name: "Active Directory", icon: "f0849" },
-    { name: "Figma", icon: "e7da" },
-    { name: "SSH", icon: "e8b1" },
+    { name: "FigCraft", icon: "" },
+    { name: "PhotoCraft", icon: "" },
+    { name: "FilmCraft", icon: "" },
+    { name: "Kali-linux", icon: "" },
+    { name: "Windows", icon: "" },
+    { name: "Debian", icon: "" },
+    { name: "Rocky-linux", icon: "" },
+    { name: "Active Directory", icon: "󰡉" },
+    { name: "Bash", icon: "" },
+    { name: "SSH", icon: "" },
 ];
 const invisible = [
     "SEO técnico",
     "Accesibilidad",
+    "Escalabilidad",
     "Builds reproducibles",
-    "Despliegues automáticos",
 ];
 ---
 
@@ -163,7 +174,7 @@ const invisible = [
             <div class="card card-dark flex min-h-80 flex-col justify-between md:col-span-7">
                 <div>
                     <p class="eyebrow">
-                        Disponible para oportunidades · Nicaragua
+                        Disponible para oportunidades · Nicaragua 🇳🇮
                     </p>
                     <h1
                         id="hero-title"
@@ -188,7 +199,10 @@ const invisible = [
                         class="btn btn-primary"
                         href={`mailto:${email}?subject=Hablemos%20de%20tu%20proyecto`}
                     >
-                        Hablemos <span class="nf" aria-hidden="true"></span>
+                        Hablemos{" "}
+                        <span class="nf" aria-hidden="true">
+                            
+                        </span>
                     </a>
                     <a
                         class="btn btn-secondary nf"
@@ -236,19 +250,29 @@ const invisible = [
         >
             <SectionRule />
             <p class="eyebrow">01 / Sobre mí</p>
+
             <div class="mt-5 grid gap-4 md:grid-cols-12">
                 <div class="card md:col-span-7">
                     <h2 id="about-title" class="section-title">
-                        Entiendo el problema antes de escribir la primera línea.
+                        Construyendo soluciones, una línea de código a la vez.
                     </h2>
+
                     <p class="mt-5 leading-relaxed text-(--muted)">
-                        Combino desarrollo de producto con operación real:
-                        soporte técnico, inventario de equipos y despliegues en
-                        Linux.
+                        Soy desarrollador de software con
+                        <strong class="text-(--text)">
+                            {experience_date} años de experiencia
+                        </strong>
+                        , originario de <strong>Nicaragua</strong> y apasionado
+                        por la tecnología. Me especializo en construir
+                        aplicaciones y sistemas escalables, transformando
+                        problemas reales en soluciones digitales eficientes e
+                        innovadoras.
                     </p>
                 </div>
+
                 <div class="card card-dark md:col-span-5">
-                    <p class="uppercase-label">Me interesa lo que no se ve</p>
+                    <p class="uppercase-label">Mi filosofía de desarrollo</p>
+
                     <ul class="mt-6 space-y-3 text-sm text-(--muted)">
                         {invisible.map((item) => (
                             <li>{item}</li>
@@ -288,13 +312,13 @@ const invisible = [
                         >
                             <span
                                 aria-hidden="true"
-                                class="text-5xl leading-none font-bold tracking-[-0.06em] text-[var(--accent)]"
+                                class="text-5xl leading-none font-bold tracking-[-0.06em] text-(--accent)]"
                             >
                                 {item.num}
                             </span>
                             <div>
                                 {item.featured && (
-                                    <p class="uppercase-label mb-2 text-[var(--accent)]">
+                                    <p class="uppercase-label mb-2 text-(--accent)]">
                                         Destacado
                                     </p>
                                 )}
@@ -390,7 +414,7 @@ const invisible = [
                                 alt={project.imageAlt}
                                 width={1200}
                                 height={750}
-                                class="aspect-[8/5] w-full object-cover transition-transform duration-150 hover:scale-[1.02]"
+                                class="aspect-8/5 w-full object-cover transition-transform duration-150 hover:scale-[1.02]"
                             />
                         </a>
                         <div class="mt-5">
@@ -457,7 +481,10 @@ const invisible = [
                     </h2>
                     <div class="flex flex-wrap gap-3">
                         <a class="btn btn-primary" href={whatsapp}>
-                            Escríbeme por WhatsApp ↗
+                            Escríbeme por WhatsApp{" "}
+                            <span class="nf" aria-hidden="true">
+                                󰖣
+                            </span>
                         </a>
                         <a
                             class="btn btn-secondary"
@@ -465,6 +492,9 @@ const invisible = [
                             download="cv-raul-aguilar-2026.pdf"
                         >
                             Descargar CV
+                            <span class="nf" aria-hidden="true">
+                                󰧮
+                            </span>
                         </a>
                     </div>
                 </div>

@@ -188,6 +188,15 @@ body {
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
+.btn-secondary.no-underline {
+  text-decoration: none;
+}
+@media (max-width: 639.98px) {
+  .hide-on-mobile { display: none; }
+}
+@media (min-width: 640px) {
+  .hide-on-desktop { display: none; }
+}
 .btn-secondary:hover {
   background: var(--text);
   color: var(--bg);

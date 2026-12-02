@@ -88,6 +88,8 @@ const schema = {
             );
             const label =
                 document.querySelector<HTMLElement>("[data-theme-label]");
+            const icon =
+                document.querySelector<HTMLElement>("[data-theme-icon]");
 
             const isDark = () =>
                 root.dataset.theme === "dark" ||
@@ -101,7 +103,8 @@ const schema = {
                     "aria-label",
                     dark ? "Usar tema claro" : "Usar tema oscuro",
                 );
-                if (label) label.textContent = dark ? "Claro 󰖨" : "Oscuro ";
+                if (label) label.textContent = dark ? "Claro" : "Oscuro";
+                if (icon) icon.textContent = dark ? "\u{f05a8}" : "\u{e3a5}";
             };
 
             button?.addEventListener("click", () => {
