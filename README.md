@@ -2,6 +2,8 @@
 
 Sitio personal de Raúl Aguilar (RK8), construido con Astro y Tailwind CSS v4.
 
+Sitio: <https://raul-aguilar.rk8.dev> · Marca: <https://rk8.dev>
+
 ## Desarrollo
 
 ```sh
@@ -15,7 +17,7 @@ pnpm dev
 pnpm build
 ```
 
-El resultado queda en `dist/`. El archivo `public/CNAME` fija el dominio `raul.aguilar.rk8.dev` para GitHub Pages.
+El resultado queda en `dist/`. El archivo `public/CNAME` fija el dominio `raul-aguilar.rk8.dev` para GitHub Pages.
 
 ## Contacto
 
